@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aero Weather</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Boxicons for modern icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <div class="background-blob blob-1"></div>
+    <div class="background-blob blob-2"></div>
+    <div class="background-blob blob-3"></div>
+
+    <main class="weather-app">
+        <!-- Search Bar -->
+        <div class="search-container">
+            <i class='bx bx-search search-icon'></i>
+            <input type="text" id="city-input" placeholder="Search for a city..." autocomplete="off">
+            <button id="search-btn">Search</button>
+        </div>
+
+        <!-- Initial/Loading/Error States -->
+        <div id="status-container" class="status-container hidden">
+            <div id="loading" class="spinner hidden"></div>
+            <p id="error-message" class="error-message hidden"></p>
+        </div>
+
+        <!-- Weather Data Content (Hidden by default until search) -->
+        <div id="weather-content" class="weather-content hidden">
+            <!-- Main Weather Info -->
+            <div class="main-info">
+                <div class="location-header">
+                    <h1 id="city-name" class="city-name">--</h1>
+                    <p id="current-date" class="current-date">--</p>
+                </div>
+                
+                <div class="temperature-display">
+                    <img id="weather-icon" src="" alt="Weather Icon" class="weather-icon hidden">
+                    <div class="temp-wrapper">
+                        <span id="temperature" class="temperature">--</span>
+                        <span class="unit">°C</span>
+                    </div>
+                </div>
+                
+                <p id="weather-description" class="weather-description">--</p>
+            </div>
+
+            <!-- Additional Weather Details -->
+            <div class="details-grid">
+                <div class="detail-card">
+                    <i class='bx bx-droplet detail-icon'></i>
+                    <div class="detail-info">
+                        <span class="detail-label">Humidity</span>
+                        <span id="humidity" class="detail-value">--%</span>
+                    </div>
+                </div>
+                
+                <div class="detail-card">
+                    <i class='bx bx-wind detail-icon'></i>
+                    <div class="detail-info">
+                        <span class="detail-label">Wind Speed</span>
+                        <span id="wind-speed" class="detail-value">-- km/h</span>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <i class='bx bx-cloud detail-icon'></i>
+                    <div class="detail-info">
+                        <span class="detail-label">Cloudiness</span>
+                        <span id="cloudiness" class="detail-value">--%</span>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <i class='bx bx-tachometer detail-icon'></i>
+                    <div class="detail-info">
+                        <span class="detail-label">Pressure</span>
+                        <span id="pressure" class="detail-value">-- hPa</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
